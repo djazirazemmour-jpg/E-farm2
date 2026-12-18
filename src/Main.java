@@ -17,22 +17,38 @@ public class Main {
     static Catalogue catalogue;
     static Client client;
 
-    public static void main(String[] args)
-            throws StockInsuffisantException {
+    public static void main(String[] args) {
 
         System.out.println("===== BIENVENUE DANS E-FARM =====");
 
-        System.out.print("Nom de la ferme : ");
-        String nomFerme = scanner.nextLine();
+        // Nom de la ferme : on redemande tant qu'il est invalide
+        while (ferme == null) {
+            System.out.print("Nom de la ferme : ");
+            String nomFerme = scanner.nextLine();
 
-        System.out.print("Nom du client : ");
-        String nomClient = scanner.nextLine();
+            try {
+                ferme = new Ferme(nomFerme);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Erreur : " + e.getMessage());
+            }
+        }
 
-        System.out.print("Solde du client : ");
-        double solde = scanner.nextDouble();
+        // Client : on redemande tant que le nom ou le solde est invalide
+        while (client == null) {
+            System.out.print("Nom du client : ");
+            String nomClient = scanner.nextLine();
 
-        ferme = new Ferme(nomFerme);
-        client = new Client(nomClient, solde);
+            System.out.print("Solde du client : ");
+            double solde = scanner.nextDouble();
+            scanner.nextLine();
+
+            try {
+                client = new Client(nomClient, solde);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Erreur : " + e.getMessage());
+            }
+        }
+
         catalogue = new Catalogue();
 
         int choix = -1;
@@ -115,12 +131,17 @@ public class Main {
 
         if (quantite > 0 && prix > 0 && surface > 0) {
 
-            Agriculture a = new Agriculture(
-                nom, quantite, prix, surface
-            );
+            try {
+                Agriculture a = new Agriculture(
+                    nom, quantite, prix, surface
+                );
 
-            ferme.ajouter(a);
-            System.out.println("Agriculture ajoutee !");
+                ferme.ajouter(a);
+                System.out.println("Agriculture ajoutee !");
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("Erreur : " + e.getMessage());
+            }
 
         } else {
             System.out.println("Les valeurs doivent etre positives.");
@@ -145,12 +166,17 @@ public class Main {
 
         if (quantite > 0 && prix > 0 && nbAnimaux > 0) {
 
-            Elevage e = new Elevage(
-                nom, quantite, prix, nbAnimaux
-            );
+            try {
+                Elevage e = new Elevage(
+                    nom, quantite, prix, nbAnimaux
+                );
 
-            ferme.ajouter(e);
-            System.out.println("Elevage ajoute !");
+                ferme.ajouter(e);
+                System.out.println("Elevage ajoute !");
+
+            } catch (IllegalArgumentException ex) {
+                System.out.println("Erreur : " + ex.getMessage());
+            }
 
         } else {
             System.out.println("Les valeurs doivent etre positives.");
@@ -166,8 +192,7 @@ public class Main {
         System.out.println("Produits ajoutes au catalogue !");
     }
 
-    static void passerCommande()
-             {
+    static void passerCommande() {
 
         System.out.println("\n===== COMMANDE =====");
 
@@ -191,15 +216,15 @@ public class Main {
             return;
         }
 
-       try {
-    Commande commande = client.commander(p, quantite);
+        try {
+            Commande commande = client.commander(p, quantite);
 
-    System.out.println("Commande effectuee !");
-    System.out.println(commande);
-    System.out.println("Solde : " + client.getSolde());
+            System.out.println("Commande effectuee !");
+            System.out.println(commande);
+            System.out.println("Solde : " + client.getSolde());
 
-} catch (StockInsuffisantException | IllegalStateException e) {
-    System.out.println("Commande impossible : " + e.getMessage());
-}
+        } catch (StockInsuffisantException | IllegalStateException e) {
+            System.out.println("Commande impossible : " + e.getMessage());
+        }
     }
 }
