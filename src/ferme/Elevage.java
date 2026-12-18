@@ -27,3 +27,4 @@ public class Elevage extends Production implements Recoltable {
         return "Elevage : " + super.toString() + ", animaux: " + nbAnimaux;
     }
 }
+

@@ -38,3 +38,4 @@ public abstract class Production {
         return nom + " (quantite: " + quantite + ")";
     }
 }
+

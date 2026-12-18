@@ -6,3 +6,4 @@ public class StockInsuffisantException extends Exception {
         super(message);
     }
 }
+

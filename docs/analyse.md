@@ -1,8 +1,8 @@
 # Analyse du besoin – E-Farm
 
 **Auteurs :** 
-Khiter Fatima Zahra - Groupe 5
-Zemmour Djazira – Groupe 4
+KHITER Fatima Zahra - Groupe 5
+ZEMMOUR Djazira – Groupe 4
 
 **Matière :** Programmation orientée objet (Java)
 

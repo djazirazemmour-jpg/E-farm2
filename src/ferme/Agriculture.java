@@ -27,3 +27,4 @@ public class Agriculture extends Production implements Recoltable {
         return "Agriculture : " + super.toString() + ", surface: " + surface + " ha";
     }
 }
+

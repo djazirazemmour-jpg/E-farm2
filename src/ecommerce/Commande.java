@@ -33,3 +33,4 @@ public class Commande {
                 + produit.getNom() + " = " + String.format("%.2f", getTotal()) + " DA (TVA incluse)";
     }
 }
+

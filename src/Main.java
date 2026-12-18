@@ -167,7 +167,7 @@ public class Main {
     }
 
     static void passerCommande()
-            throws StockInsuffisantException {
+             {
 
         System.out.println("\n===== COMMANDE =====");
 
@@ -191,10 +191,15 @@ public class Main {
             return;
         }
 
-        Commande commande = client.commander(p, quantite);
+       try {
+    Commande commande = client.commander(p, quantite);
 
-        System.out.println("Commande effectuee !");
-        System.out.println(commande);
-        System.out.println("Solde : " + client.getSolde());
+    System.out.println("Commande effectuee !");
+    System.out.println(commande);
+    System.out.println("Solde : " + client.getSolde());
+
+} catch (StockInsuffisantException | IllegalStateException e) {
+    System.out.println("Commande impossible : " + e.getMessage());
+}
     }
 }

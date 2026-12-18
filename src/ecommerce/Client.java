@@ -35,3 +35,4 @@ public class Client {
     public String getNom() { return nom; }
     public double getSolde() { return solde; }
 }
+
