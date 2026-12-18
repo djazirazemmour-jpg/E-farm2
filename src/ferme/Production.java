@@ -1,9 +1,9 @@
 package ferme;
 
-// Classe abstraite : une production de la ferme (on ne cree jamais une "Production" seule)
+
 public abstract class Production {
 
-    private static int nbProductions = 0; // compteur statique
+    private static int nbProductions = 0; 
 
     protected String nom;
     protected double quantite;
@@ -16,7 +16,7 @@ public abstract class Production {
         nbProductions++;
     }
 
-    // Methode abstraite : chaque sous-classe la ecrit a sa facon
+    
     public abstract double calculerRendement();
 
     public String getNom() { return nom; }

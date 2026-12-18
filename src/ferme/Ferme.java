@@ -3,7 +3,7 @@ package ferme;
 import ecommerce.Produit;
 import java.util.ArrayList;
 
-// La ferme contient des productions (composition)
+
 public class Ferme {
 
     private String nom;
@@ -17,7 +17,7 @@ public class Ferme {
         productions.add(p);
     }
 
-    // Polymorphisme : la liste contient des Culture et des Elevage
+    
     public void afficher() {
         System.out.println("Ferme " + nom + " :");
         for (Production p : productions) {
@@ -25,7 +25,7 @@ public class Ferme {
         }
     }
 
-    // LE LIEN ferme -> boutique : on recolte tout et on obtient des produits
+    
     public ArrayList<Produit> recolterTout() {
         ArrayList<Produit> produits = new ArrayList<>();
         for (Production p : productions) {

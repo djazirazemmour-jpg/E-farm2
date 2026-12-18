@@ -2,7 +2,7 @@ package ferme;
 
 import ecommerce.Produit;
 
-// Un elevage (poules, vaches...) : herite aussi de Production
+
 public class Elevage extends Production implements Recoltable {
 
     private int nbAnimaux;
@@ -14,7 +14,7 @@ public class Elevage extends Production implements Recoltable {
 
     @Override
     public double calculerRendement() {
-        return quantite / nbAnimaux; // production par animal
+        return quantite / nbAnimaux; 
     }
 
     @Override

@@ -1,12 +1,12 @@
 package ecommerce;
 
-// Une commande : un client achete une quantite d'un produit
+
 public class Commande {
 
-    private static int nbCommandes = 0; // compteur statique
+    private static int nbCommandes = 0; 
 
-    private final int numero;           // ne change jamais
-    private Client client;              // association : la commande connait son client
+    private final int numero;          
+    private Client client;             
     private Produit produit;
     private int quantite;
 
@@ -18,7 +18,7 @@ public class Commande {
         this.quantite = quantite;
     }
 
-    // Total TTC = prix x quantite + TVA
+
     public double getTotal() {
         return produit.prixTTC(quantite);
     }

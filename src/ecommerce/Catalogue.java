@@ -2,7 +2,7 @@ package ecommerce;
 
 import java.util.HashMap;
 
-// Le catalogue contient des produits (composition)
+
 public class Catalogue {
 
     private HashMap<String, Produit> produits = new HashMap<>();

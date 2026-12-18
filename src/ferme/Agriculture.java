@@ -2,10 +2,10 @@ package ferme;
 
 import ecommerce.Produit;
 
-// Une agriculture : hérite de Production
+
 public class Agriculture extends Production implements Recoltable {
 
-    private double surface; // en hectares
+    private double surface;
 
     public Agriculture(String nom, double quantite, double prixUnitaire, double surface) {
         super(nom, quantite, prixUnitaire);
@@ -14,7 +14,7 @@ public class Agriculture extends Production implements Recoltable {
 
     @Override
     public double calculerRendement() {
-        return quantite / surface; // kg par hectare
+        return quantite / surface; 
     }
 
     @Override
