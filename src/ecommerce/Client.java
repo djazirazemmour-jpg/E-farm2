@@ -11,6 +11,15 @@ public class Client {
                     "Le nom du client ne peut pas etre vide.");
         }
 
+        // NEW: the name cannot contain digits
+        for (int i = 0; i < nom.length(); i++) {
+            char c = nom.charAt(i);
+            if (c >= '0' && c <= '9') {
+                throw new IllegalArgumentException(
+                        "Le nom du client ne doit pas contenir de chiffres.");
+            }
+        }
+
         if (solde < 0 || Double.isNaN(solde) || Double.isInfinite(solde)) {
             throw new IllegalArgumentException(
                     "Le solde ne peut pas etre negatif ou invalide.");
