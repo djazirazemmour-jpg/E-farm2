@@ -1,36 +1,39 @@
 package ecommerce;
 
-
 public class Produit {
 
-    public static final double TVA = 0.09; 
+    public static final double TVA = 0.09;
 
     private String nom;
     private double prix;
     private int stock;
 
-
     public Produit() {
         this("Sans nom", 1, 0);
     }
 
-    
     public Produit(String nom, double prix) {
         this(nom, prix, 0);
     }
 
-    
     public Produit(String nom, double prix, int stock) {
-        this.nom = nom;
+        setNom(nom);
         setPrix(prix);
         setStock(stock);
     }
 
-    public String getNom() { return nom; }
-    public double getPrix() { return prix; }
-    public int getStock() { return stock; }
+    public String getNom() {
+        return nom;
+    }
 
-    
+    public double getPrix() {
+        return prix;
+    }
+
+    public int getStock() {
+        return stock;
+    }
+
     public void setPrix(double prix) {
         if (prix <= 0) {
             throw new IllegalArgumentException("Le prix doit etre superieur a 0.");
@@ -45,8 +48,11 @@ public class Produit {
         this.stock = stock;
     }
 
-    
     public double prixTTC(int quantite) {
+        if (quantite <= 0) {
+            throw new IllegalArgumentException(
+                    "La quantite doit etre superieure a 0.");
+        }
         return prix * quantite * (1 + TVA);
     }
 
@@ -55,10 +61,10 @@ public class Produit {
         return nom + " - " + prix + " DA (stock: " + stock + ")";
     }
 
-
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Produit)) return false;
+        if (!(o instanceof Produit))
+            return false;
         return nom.equalsIgnoreCase(((Produit) o).nom);
     }
 
@@ -66,5 +72,12 @@ public class Produit {
     public int hashCode() {
         return nom.toLowerCase().hashCode();
     }
-}
 
+    public void setNom(String nom) {
+        if (nom == null || nom.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Le nom du produit ne peut pas etre vide.");
+        }
+        this.nom = nom.trim();
+    }
+}

@@ -10,13 +10,28 @@ public class Commande {
     private Produit produit;
     private int quantite;
 
-    public Commande(Client client, Produit produit, int quantite) {
-        nbCommandes++;
-        this.numero = nbCommandes;
-        this.client = client;
-        this.produit = produit;
-        this.quantite = quantite;
+    
+
+public Commande(Client client, Produit produit, int quantite) {
+    if (client == null || produit == null) {
+        throw new IllegalArgumentException(
+            "Le client et le produit ne peuvent pas etre null."
+        );
     }
+
+    if (quantite <= 0) {
+        throw new IllegalArgumentException(
+            "La quantite doit etre superieure a 0."
+        );
+    }
+
+    this.client = client;
+    this.produit = produit;
+    this.quantite = quantite;
+
+    nbCommandes++;
+    this.numero = nbCommandes;
+}
 
 
     public double getTotal() {

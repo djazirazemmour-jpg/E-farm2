@@ -34,11 +34,19 @@ public class Main {
         }
 
         // Client : on redemande tant que le nom ou le solde est invalide
+
         while (client == null) {
             System.out.print("Nom du client : ");
             String nomClient = scanner.nextLine();
 
             System.out.print("Solde du client : ");
+
+            if (!scanner.hasNextDouble()) {
+                System.out.println("Erreur : Entrez un nombre valide.");
+                scanner.nextLine();
+                continue;
+            }
+
             double solde = scanner.nextDouble();
             scanner.nextLine();
 
@@ -97,8 +105,7 @@ public class Main {
 
                 case 7:
                     System.out.println(
-                        "Solde : " + client.getSolde() + " DA"
-                    );
+                            "Solde : " + client.getSolde() + " DA");
                     break;
 
                 case 0:
@@ -133,8 +140,7 @@ public class Main {
 
             try {
                 Agriculture a = new Agriculture(
-                    nom, quantite, prix, surface
-                );
+                        nom, quantite, prix, surface);
 
                 ferme.ajouter(a);
                 System.out.println("Agriculture ajoutee !");
@@ -168,8 +174,7 @@ public class Main {
 
             try {
                 Elevage e = new Elevage(
-                    nom, quantite, prix, nbAnimaux
-                );
+                        nom, quantite, prix, nbAnimaux);
 
                 ferme.ajouter(e);
                 System.out.println("Elevage ajoute !");
