@@ -11,7 +11,7 @@ public class Client {
                     "Le nom du client ne peut pas etre vide.");
         }
 
-        // NEW: the name cannot contain digits
+        
         for (int i = 0; i < nom.length(); i++) {
             char c = nom.charAt(i);
             if (c >= '0' && c <= '9') {
@@ -29,7 +29,7 @@ public class Client {
         this.solde = solde;
     }
 
-    // Achat d'une quantite donnee
+    
     public Commande commander(Produit p, int quantite) throws StockInsuffisantException {
 
         if (p == null) {

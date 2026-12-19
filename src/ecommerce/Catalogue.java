@@ -24,7 +24,7 @@ public class Catalogue {
         }
     }
 
-    // Retourne null si le produit n'existe pas
+    
     public Produit chercher(String nom) {
         if (nom == null || nom.trim().isEmpty()) {
             return null;

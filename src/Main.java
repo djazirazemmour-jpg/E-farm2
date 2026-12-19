@@ -21,7 +21,7 @@ public class Main {
 
         System.out.println("===== BIENVENUE DANS E-FARM =====");
 
-        // Nom de la ferme : on redemande tant qu'il est invalide
+        
         while (ferme == null) {
             System.out.print("Nom de la ferme : ");
             String nomFerme = scanner.nextLine();
